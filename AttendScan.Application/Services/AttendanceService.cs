@@ -110,14 +110,14 @@ public class AttendanceService : IAttendanceService
             .FirstOrDefaultAsync(s => s.EventSessionId == sessionId);
         if (session is null)
         {
-            return Error(HttpStatusCode.NotFound, "Session not found.");
+            return Error(HttpStatusCode.NotFound, "No se encontró la sesión.");
         }
 
         var eventIsActive = await _unitOfWork.Repository<Event>().Query()
             .AnyAsync(e => e.EventId == session.EventId && e.IsActive);
         if (!session.IsOpen || !eventIsActive)
         {
-            return Error(HttpStatusCode.Conflict, "The session is closed.");
+            return Error(HttpStatusCode.Conflict, "La sesión está cerrada o su evento está inactivo.");
         }
 
         // 1. ¿Es un código nuestro? (prefijo, alfabeto y dígito verificador)

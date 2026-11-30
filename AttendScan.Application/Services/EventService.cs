@@ -101,7 +101,7 @@ public class EventService : IEventService
         return new ResponsePost
         {
             Id = entity.EventId,
-            Messages = [new Message { Type = MessageType.Success, Description = "Event created successfully." }],
+            Messages = [new Message { Type = MessageType.Success, Description = "Evento creado." }],
             StatusCode = HttpStatusCode.Created
         };
     }
@@ -134,7 +134,7 @@ public class EventService : IEventService
         return new ResponsePost
         {
             Id = entity.EventId,
-            Messages = [new Message { Type = MessageType.Success, Description = "Event updated successfully." }],
+            Messages = [new Message { Type = MessageType.Success, Description = "Evento actualizado." }],
             StatusCode = HttpStatusCode.OK
         };
     }
@@ -155,7 +155,7 @@ public class EventService : IEventService
             return new ResponsePost
             {
                 Id = id,
-                Messages = [new Message { Type = MessageType.Error, Description = "The event has sessions and cannot be deleted. Deactivate it instead." }],
+                Messages = [new Message { Type = MessageType.Error, Description = "No se puede eliminar: el evento tiene sesiones (con su asistencia). Elimina primero sus sesiones sin asistencia o desactiva el evento." }],
                 StatusCode = HttpStatusCode.Conflict
             };
         }
@@ -166,7 +166,7 @@ public class EventService : IEventService
         return new ResponsePost
         {
             Id = id,
-            Messages = [new Message { Type = MessageType.Success, Description = "Event deleted successfully." }],
+            Messages = [new Message { Type = MessageType.Success, Description = "Evento eliminado." }],
             StatusCode = HttpStatusCode.OK
         };
     }
@@ -182,7 +182,7 @@ public class EventService : IEventService
     private static ResponsePost NotFound(long id) => new()
     {
         Id = id,
-        Messages = [new Message { Type = MessageType.Error, Description = "Event not found." }],
+        Messages = [new Message { Type = MessageType.Error, Description = "No se encontró el evento." }],
         StatusCode = HttpStatusCode.NotFound
     };
 

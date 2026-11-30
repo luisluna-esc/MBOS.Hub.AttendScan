@@ -116,7 +116,7 @@ public class EventSessionService : IEventSessionService
         return new ResponsePost
         {
             Id = entity.EventSessionId,
-            Messages = [new Message { Type = MessageType.Success, Description = "Session created successfully." }],
+            Messages = [new Message { Type = MessageType.Success, Description = "Sesión creada." }],
             StatusCode = HttpStatusCode.Created
         };
     }
@@ -148,7 +148,7 @@ public class EventSessionService : IEventSessionService
         return new ResponsePost
         {
             Id = entity.EventSessionId,
-            Messages = [new Message { Type = MessageType.Success, Description = "Session updated successfully." }],
+            Messages = [new Message { Type = MessageType.Success, Description = "Sesión actualizada." }],
             StatusCode = HttpStatusCode.OK
         };
     }
@@ -169,7 +169,7 @@ public class EventSessionService : IEventSessionService
             return new ResponsePost
             {
                 Id = id,
-                Messages = [new Message { Type = MessageType.Error, Description = "The session has attendance records and cannot be deleted. Close it instead." }],
+                Messages = [new Message { Type = MessageType.Error, Description = "No se puede eliminar: la sesión ya tiene asistencia registrada. Ciérrala (desmarca Abierta) en lugar de eliminarla." }],
                 StatusCode = HttpStatusCode.Conflict
             };
         }
@@ -180,7 +180,7 @@ public class EventSessionService : IEventSessionService
         return new ResponsePost
         {
             Id = id,
-            Messages = [new Message { Type = MessageType.Success, Description = "Session deleted successfully." }],
+            Messages = [new Message { Type = MessageType.Success, Description = "Sesión eliminada." }],
             StatusCode = HttpStatusCode.OK
         };
     }
@@ -195,7 +195,7 @@ public class EventSessionService : IEventSessionService
         if (eventSessionDto.EventId > 0 &&
             !await _unitOfWork.Repository<Event>().Query().AnyAsync(e => e.EventId == eventSessionDto.EventId))
         {
-            errors.Add(new Message { Type = MessageType.Error, Description = "EventId does not reference an existing event." });
+            errors.Add(new Message { Type = MessageType.Error, Description = "El evento elegido no existe." });
         }
 
         return errors;
@@ -204,7 +204,7 @@ public class EventSessionService : IEventSessionService
     private static ResponsePost NotFound(long id) => new()
     {
         Id = id,
-        Messages = [new Message { Type = MessageType.Error, Description = "Session not found." }],
+        Messages = [new Message { Type = MessageType.Error, Description = "No se encontró la sesión." }],
         StatusCode = HttpStatusCode.NotFound
     };
 }
